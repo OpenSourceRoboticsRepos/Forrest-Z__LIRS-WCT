@@ -42,3 +42,10 @@ Flags: `-k` image->DAE (default), `-p` image->STL, `-s` STL->DAE, `-c` negate, `
 docker build --progress=plain -t osrr/forrest-z__lirs-wct:demo .
 docker run --rm --name osrr_lirswct osrr/forrest-z__lirs-wct:demo
 ```
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/forrest-z__lirs-wct:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/forrest-z__lirs-wct:demo osrr/forrest-z__lirs-wct:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
