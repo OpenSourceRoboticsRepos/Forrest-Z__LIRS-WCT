@@ -4,23 +4,23 @@ year: 2020
 repo: Forrest-Z__LIRS-WCT
 url: https://github.com/Forrest-Z/LIRS-WCT
 commit: c4f97f1
-paper: Automatic tool for Gazebo world construction: from a grayscale image to a 3D solid model
+paper: "Automatic tool for Gazebo world construction: from a grayscale image to a 3D solid model"
 languages: C++
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/check_dae.py
 base_image: ubuntu:18.04
-gpu_required: no
+gpu_required: "no"
 data: bundled
 demo: lirs_wct_console converts 3 bundled images (map4.png README command, labyrinth2.png with inverse, map6.jpg) to textured DAE + map1.png PNG->STL->DAE; geometry checked; gzserver loads generated world and a dropped sphere rests on the mesh
 run_command: docker build --progress=plain -t osrr/forrest-z__lirs-wct:demo . && docker run --rm --name osrr_lirswct osrr/forrest-z__lirs-wct:demo
 result: success
-result_detail: 4 DAEs produced (map4 264192 tris, bbox 12.8x12.8x1.963 m = 256px*0.05 x 0.05*(1+0.15*255), all 4 within 0.1% of expected); Gazebo 9 loads my_mesh, ball dropped from z=5 rests at z=1.10; [demo] RESULT: PASS
-fixes: CMake 3.10 on bionic (no -S/-B, no --build -j: use -H/-B and -- -j); GUI .ui uses Qt>=5.12 stepType property, stripped in in-image copy to build with system Qt 5.9 instead of the beineri Qt 5.12 PPA; Blender 2.79b placed at <root>/ThirdParty/blender as the tool expects
+result_detail: "4 DAEs produced (map4 264192 tris, bbox 12.8x12.8x1.963 m = 256px*0.05 x 0.05*(1+0.15*255), all 4 within 0.1% of expected); Gazebo 9 loads my_mesh, ball dropped from z=5 rests at z=1.10; [demo] RESULT: PASS"
+fixes: "CMake 3.10 on bionic (no -S/-B, no --build -j: use -H/-B and -- -j); GUI .ui uses Qt>=5.12 stepType property, stripped in in-image copy to build with system Qt 5.9 instead of the beineri Qt 5.12 PPA; Blender 2.79b placed at <root>/ThirdParty/blender as the tool expects"
 image_size: 1.84 GB
 build_minutes: 4
 work_minutes: 30
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
