@@ -76,7 +76,8 @@ Triangle count for map4: 256·256·4 + 2048 = 264192. That is two top triangles 
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/ICRA/2020/repos/Forrest-Z__LIRS-WCT
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/Forrest-Z__LIRS-WCT.git
+cd Forrest-Z__LIRS-WCT
 docker build --progress=plain -t osrr/forrest-z__lirs-wct:demo .
 docker run --rm --name osrr_lirswct osrr/forrest-z__lirs-wct:demo
 # own image:
